@@ -2,7 +2,7 @@
 import { createStore, combineReducers, applyMiddleware } from "redux";
 import thunk from "redux-thunk";
 import { composeWithDevTools } from "redux-devtools-extension";
-
+import { fetchProductDetailsReducer, listProductsReducer } from "./reducers/productReducers";
 import {
   userLoginReducer,
   userLogoutReducer,
@@ -12,8 +12,9 @@ import {
 
 const reducer = combineReducers({
   login: userLoginReducer,
-  logout: userLogoutReducer
-  //WRITE YOUR CODE HERE
+  logout: userLogoutReducer,
+  products: listProductsReducer,
+  productDetails: fetchProductDetailsReducer
 });
 
 
@@ -21,11 +22,22 @@ const userInfoFromLocalStorage = sessionStorage.getItem("userInfo")
   ? JSON.parse(localStorage.getItem("userInfo"))
   : null;
 
-//WRITE YOUR CODE HERE
+const localProducts = localStorage.getItem('products')
+const products = localProducts ? JSON.parse(localProducts) : []
+
+const localDetail = localStorage.getItem('detail')
+const detail = localDetail ? JSON.parse(localDetail) : null
 
 const initialState = {
-  login: { userInfo: userInfoFromLocalStorage }
-  //WRITE YOUR CODE HERE
+  login: { userInfo: userInfoFromLocalStorage },
+  products: {
+    loading: false,
+    products
+  },
+  productDetails: {
+    loading: false,
+    product: detail
+  }
 };
 const middleware = [thunk];
 

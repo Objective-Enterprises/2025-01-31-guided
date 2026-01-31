@@ -11,13 +11,15 @@ import Spinner from 'react-bootstrap/Spinner';
 
 const ProductPage = () => {
   const { id } = useParams();
+  const dispatch = useDispatch()
+  useEffect(() => {
+    dispatch(fetchProductDetails(id))
+  }, [dispatch, id])
   
 
   const productDetails = useSelector((state) => state.productDetails);
   const { loading, success, error, product } = productDetails;
   const loggedInUser = JSON.parse(sessionStorage.getItem('userInfo'));
-  console.log(loggedInUser);
-  const dispatch = useDispatch();
 
   //WRITE YOUR CODE HERE
 
@@ -81,7 +83,7 @@ const ProductPage = () => {
                 </Row>
               </ListGroup.Item>
 
-              {loggedInUser && 
+              {/* {loggedInUser && 
               <ListGroup.Item>
                 <Row>
                   <Col>
@@ -98,7 +100,7 @@ const ProductPage = () => {
                   </Col>
                 </Row>
               </ListGroup.Item>
-              }
+              } */}
               {loggedInUser && 
               <ListGroup.Item>
                 <Button className="btn-block" type="button">
